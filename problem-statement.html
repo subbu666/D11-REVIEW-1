@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem Statement - MindMate AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-brain text-2xl text-purple-600 mr-2"></i>
+                        <span class="text-xl font-bold gradient-text">MindMate AI</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-purple-600 transition-colors">Home</a>
+                    <a href="merits-demerits.html" class="text-gray-700 hover:text-purple-600 transition-colors">Merits & Demerits</a>
+                    <a href="problem-statement.html" class="text-purple-600 font-medium">Problem Statement</a>
+                    <a href="mathematical-formulation.html" class="text-gray-700 hover:text-purple-600 transition-colors">Mathematical Formulation</a>
+                    <a href="block-diagram.html" class="text-gray-700 hover:text-purple-600 transition-colors">Block Diagram</a>
+                    <a href="feasibility.html" class="text-gray-700 hover:text-purple-600 transition-colors">Feasibility</a>
+                    <a href="requirements.html" class="text-gray-700 hover:text-purple-600 transition-colors">Requirements</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-bold mb-4">Problem Statement</h1>
+            <p class="text-xl text-gray-200">Understanding the Core Challenges in Mental Health Support</p>
+        </div>
+    </section>
+
+    <!-- Problem Background -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-exclamation-circle text-3xl text-red-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Problem Background</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Mental health issues such as stress, anxiety, loneliness, and emotional imbalance are increasing rapidly, especially among students and young adults.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-12">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Why People Don't Seek Help</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-eye text-red-600 text-sm"></i>
+                                </div>
+                                <span class="text-gray-700">Fear of being judged</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-question-circle text-orange-600 text-sm"></i>
+                                </div>
+                                <span class="text-gray-700">Lack of awareness</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-dollar-sign text-yellow-600 text-sm"></i>
+                                </div>
+                                <span class="text-gray-700">High cost of therapy</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-purple-600 text-sm"></i>
+                                </div>
+                                <span class="text-gray-700">Limited access to professional support</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-comments text-pink-600 text-sm"></i>
+                                </div>
+                                <span class="text-gray-700">Hesitation to openly express emotions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-red-50 p-6 rounded-xl">
+                            <h4 class="text-lg font-semibold text-red-800 mb-4">Impact of Undetected Issues</h4>
+                            <ul class="space-y-2 text-red-700">
+                                <li class="flex items-center">
+                                    <i class="fas fa-arrow-right mr-2 text-sm"></i>
+                                    Affects academic performance
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-arrow-right mr-2 text-sm"></i>
+                                    Reduces productivity
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-arrow-right mr-2 text-sm"></i>
+                                    Impacts overall well-being
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-arrow-right mr-2 text-sm"></i>
+                                    Leads to severe mental health conditions
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Existing Challenges -->
+    <section class="py-16 bg-gradient-to-br from-orange-50 to-red-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-exclamation-triangle text-3xl text-orange-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Existing Challenges</h2>
+                <p class="text-lg text-gray-600">Major limitations in current mental health support systems</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-calendar-times text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">Traditional Therapy Limitations</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            Requires appointments and physical presence
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            Not available 24/7
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            Expensive for many users
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-book text-2xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">Manual Journaling Issues</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            Users write emotions but receive no insights
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            No pattern recognition or mood tracking
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            Static and non-intelligent system
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-mobile-alt text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">Existing App Limitations</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            They only store data
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            Do not analyze emotional trends
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mr-2 mt-1 text-sm"></i>
+                            Limited personalization features
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Problem -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-question-circle text-3xl text-purple-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Core Problem</h2>
+            </div>
+
+            <div class="bg-gradient-to-br from-purple-100 to-blue-100 rounded-3xl p-8 mb-12">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">The Missing Solution</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto">
+                        There is <strong class="text-purple-600">no intelligent, affordable, and always-available system</strong> that can understand user emotions automatically, analyze emotional patterns over time, provide meaningful mental wellness insights, and maintain privacy and anonymity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-brain text-2xl text-purple-600"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Understand Emotions</h4>
+                    <p class="text-sm text-gray-600">Automatic emotion recognition from text</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-2xl text-blue-600"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Analyze Patterns</h4>
+                    <p class="text-sm text-gray-600">Track emotional trends over time</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lightbulb text-2xl text-green-600"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Provide Insights</h4>
+                    <p class="text-sm text-gray-600">Meaningful wellness recommendations</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl text-pink-600"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Maintain Privacy</h4>
+                    <p class="text-sm text-gray-600">Anonymous and secure platform</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Definition -->
+    <section class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-lightbulb text-3xl text-blue-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Problem Definition</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <div class="text-center mb-8">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg max-w-5xl mx-auto">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4">Research Question</h3>
+                        <p class="text-blue-700 text-lg leading-relaxed font-medium">
+                            "How can we design a secure, AI-powered web application that understands user emotions from text, tracks mood trends over time, and provides personalized mental wellness support in a scalable and user-friendly way?"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <h4 class="text-lg font-semibold text-green-800 mb-4">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Why This Needs a Solution
+                        </h4>
+                        <ul class="space-y-2 text-green-700">
+                            <li>• Mental health problems often start small but grow if ignored</li>
+                            <li>• Early emotion detection can help in preventive care</li>
+                            <li>• AI can act as first-level emotional support</li>
+                            <li>• Available when human help is unavailable</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-purple-50 p-6 rounded-xl">
+                        <h4 class="text-lg font-semibold text-purple-800 mb-4">
+                            <i class="fas fa-rocket mr-2"></i>
+                            How MindMate AI Addresses This
+                        </h4>
+                        <ul class="space-y-2 text-purple-700">
+                            <li>• Allows emotion expression through journaling and chat</li>
+                            <li>• Uses AI (Gemini) to detect emotions automatically</li>
+                            <li>• Tracks emotional changes using mathematical analysis</li>
+                            <li>• Presents insights through interactive dashboard</li>
+                            <li>• Ensures privacy and continuous availability</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-gradient-to-br from-purple-600 to-blue-600 text-white rounded-3xl p-8">
+                <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-quote-left text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">One-Line Summary</h3>
+                <p class="text-xl leading-relaxed font-medium">
+                    "The problem we address is the lack of an accessible, intelligent, and private mental wellness system that can continuously understand and track user emotions using AI."
+                </p>
+                <div class="mt-8">
+                    <a href="mathematical-formulation.html" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all transform hover:scale-105">
+                        <i class="fas fa-calculator mr-2"></i>
+                        View Mathematical Formulation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-6">
+                    <i class="fas fa-brain text-3xl text-purple-400 mr-3"></i>
+                    <span class="text-2xl font-bold">MindMate AI</span>
+                </div>
+                <p class="text-gray-400 text-lg mb-6">
+                    Intelligent Mental Wellness Platform - Transforming Lives Through AI
+                </p>
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-500">
+                        © 2025 MindMate AI Project. Aditya College of Engineering & Technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

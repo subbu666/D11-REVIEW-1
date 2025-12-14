@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Diagram - MindMate AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.0.3/plotly.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .block-diagram { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-brain text-2xl text-purple-600 mr-2"></i>
+                        <span class="text-xl font-bold gradient-text">MindMate AI</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-purple-600 transition-colors">Home</a>
+                    <a href="merits-demerits.html" class="text-gray-700 hover:text-purple-600 transition-colors">Merits & Demerits</a>
+                    <a href="problem-statement.html" class="text-gray-700 hover:text-purple-600 transition-colors">Problem Statement</a>
+                    <a href="mathematical-formulation.html" class="text-gray-700 hover:text-purple-600 transition-colors">Mathematical Formulation</a>
+                    <a href="block-diagram.html" class="text-purple-600 font-medium">Block Diagram</a>
+                    <a href="feasibility.html" class="text-gray-700 hover:text-purple-600 transition-colors">Feasibility</a>
+                    <a href="requirements.html" class="text-gray-700 hover:text-purple-600 transition-colors">Requirements</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-bold mb-4">System Architecture</h1>
+            <p class="text-xl text-gray-200">MindMate AI Three-Layer Architecture & Data Flow</p>
+        </div>
+    </section>
+
+    <!-- Architecture Overview -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-sitemap text-3xl text-purple-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Three-Layer Architecture</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    MindMate AI follows a modular, scalable architecture with clear separation of concerns across three main layers.
+                </p>
+            </div>
+
+            <!-- Interactive Block Diagram -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-12">
+                <div id="blockDiagram" style="width:100%;height:600px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layer Details -->
+    <section class="py-16 bg-gradient-to-br from-blue-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-layer-group text-3xl text-blue-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Layer Details</h2>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Frontend Layer -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-start">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mr-6 flex-shrink-0">
+                            <i class="fas fa-desktop text-2xl text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Frontend (React.js – User Interface Layer)</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                This is the <strong>entry point for users</strong> where they interact with all features of the MindMate AI platform.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Key Features</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                                            AI Therapist Chat
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                                            Smart Journal
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                                            Wellness Dashboard
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                                            Authentication (Login, Signup, OAuth)
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Core Responsibilities</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-arrow-right text-blue-500 mr-2 text-sm"></i>
+                                            Collects user inputs (journal text, messages)
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-arrow-right text-blue-500 mr-2 text-sm"></i>
+                                            Displays AI responses and insights
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-arrow-right text-blue-500 mr-2 text-sm"></i>
+                                            Manages UI themes (Light/Dark)
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-arrow-right text-blue-500 mr-2 text-sm"></i>
+                                            Handles authentication state
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                                <p class="text-blue-800 text-sm">
+                                    <i class="fas fa-exchange-alt mr-2"></i>
+                                    <strong>Communication:</strong> Frontend sends requests to Backend using REST APIs, and receives responses back (two-way communication)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Layer -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-start">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mr-6 flex-shrink-0">
+                            <i class="fas fa-server text-2xl text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Backend (Node.js & Express – Application Layer)</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Acts as the <strong>central controller</strong> of the system, handling all business logic and coordination between components.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Core Functions</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-cog text-green-500 mr-2 text-sm"></i>
+                                            Authentication logic
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-route text-green-500 mr-2 text-sm"></i>
+                                            API routing
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                            Request validation
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-brain text-green-500 mr-2 text-sm"></i>
+                                            Business logic processing
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Data Flow Management</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-download text-green-500 mr-2 text-sm"></i>
+                                            Receives user data from frontend
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-database text-green-500 mr-2 text-sm"></i>
+                                            Stores/retrieves data from MySQL
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-robot text-green-500 mr-2 text-sm"></i>
+                                            Sends text to Gemini Microservice
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-upload text-green-500 mr-2 text-sm"></i>
+                                            Returns processed results to frontend
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-green-50 rounded-lg">
+                                <p class="text-green-800 text-sm">
+                                    <i class="fas fa-shield-alt mr-2"></i>
+                                    <strong>Security Role:</strong> This layer ensures security, data integrity, and coordination between all components
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Microservice Layer -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-start">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mr-6 flex-shrink-0">
+                            <i class="fas fa-robot text-2xl text-purple-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Gemini AI Microservice (FastAPI – Intelligence Layer)</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Dedicated AI service for <strong>emotion and sentiment analysis</strong> using advanced machine learning models.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">AI Capabilities</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-search text-purple-500 mr-2 text-sm"></i>
+                                            Analyzes journal text
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-brain text-purple-500 mr-2 text-sm"></i>
+                                            Predicts emotion categories
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-chart-line text-purple-500 mr-2 text-sm"></i>
+                                            Calculates confidence scores
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-tags text-purple-500 mr-2 text-sm"></i>
+                                            Maps sentiment categories
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Technical Stack</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-rocket text-purple-500 mr-2 text-sm"></i>
+                                            FastAPI framework
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-brain text-purple-500 mr-2 text-sm"></i>
+                                            Gemini 2.0 Flash API
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-cube text-purple-500 mr-2 text-sm"></i>
+                                            Independent microservice
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-expand-arrows-alt text-purple-500 mr-2 text-sm"></i>
+                                            Scalable architecture
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-purple-50 rounded-lg">
+                                <p class="text-purple-800 text-sm">
+                                    <i class="fas fa-cogs mr-2"></i>
+                                    <strong>Modular Design:</strong> The microservice is independent, making the system modular and scalable
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Layer -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-start">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mr-6 flex-shrink-0">
+                            <i class="fas fa-database text-2xl text-orange-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Database (MySQL – Storage Layer)</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Stores persistent data for <strong>long-term tracking</strong> and analysis of emotional patterns.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Stored Data</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-user text-orange-500 mr-2 text-sm"></i>
+                                            User details
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-book text-orange-500 mr-2 text-sm"></i>
+                                            Journal entries
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-chart-pie text-orange-500 mr-2 text-sm"></i>
+                                            Predicted emotions
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-history text-orange-500 mr-2 text-sm"></i>
+                                            Mood history
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Key Benefits</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-calendar text-orange-500 mr-2 text-sm"></i>
+                                            Long-term pattern tracking
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-chart-line text-orange-500 mr-2 text-sm"></i>
+                                            Mood trend prediction support
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-shield-alt text-orange-500 mr-2 text-sm"></i>
+                                            Data persistence
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-search text-orange-500 mr-2 text-sm"></i>
+                                            Historical analysis
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Flow -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-exchange-alt text-3xl text-green-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Data Flow Process</h2>
+                <p class="text-lg text-gray-600">Step-by-step journey of user data through the system</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <div class="grid md:grid-cols-6 gap-4">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-blue-600 font-bold">1</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">User Input</h4>
+                        <p class="text-sm text-gray-600">Journal entry written</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-purple-600 font-bold">2</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Frontend</h4>
+                        <p class="text-sm text-gray-600">Sends to backend</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-green-600 font-bold">3</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Backend</h4>
+                        <p class="text-sm text-gray-600">Forwards to AI service</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-orange-600 font-bold">4</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">AI Analysis</h4>
+                        <p class="text-sm text-gray-600">Emotion detection</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-red-600 font-bold">5</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Database</h4>
+                        <p class="text-sm text-gray-600">Stores results</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-indigo-600 font-bold">6</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Response</h4>
+                        <p class="text-sm text-gray-600">Insights displayed</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg max-w-4xl mx-auto">
+                        <h4 class="text-lg font-semibold text-green-800 mb-2">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Architecture Benefits
+                        </h4>
+                        <p class="text-green-700">
+                            This architecture ensures clean separation of concerns, better performance, and scalability. Each layer can be developed, deployed, and scaled independently.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-6">
+                    <i class="fas fa-brain text-3xl text-purple-400 mr-3"></i>
+                    <span class="text-2xl font-bold">MindMate AI</span>
+                </div>
+                <p class="text-gray-400 text-lg mb-6">
+                    Intelligent Mental Wellness Platform - Transforming Lives Through AI
+                </p>
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-500">
+                        © 2025 MindMate AI Project. Aditya College of Engineering & Technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create interactive block diagram
+        const data = [{
+            type: "sankey",
+            orientation: "h",
+            node: {
+                pad: 15,
+                thickness: 30,
+                line: { color: "black", width: 0.5 },
+                label: ["User", "Frontend (React)", "Backend (Node.js)", "Gemini AI", "MySQL DB", "Dashboard"],
+                color: ["#3B82F6", "#8B5CF6", "#10B981", "#F59E0B", "#EF4444", "#6366F1"]
+            },
+            link: {
+                source: [0, 1, 2, 3, 4, 1],
+                target: [1, 2, 3, 4, 5, 5],
+                value: [1, 1, 1, 1, 1, 1],
+                color: ["rgba(59, 130, 246, 0.3)", "rgba(139, 92, 246, 0.3)", "rgba(16, 185, 129, 0.3)", "rgba(245, 158, 11, 0.3)", "rgba(239, 68, 68, 0.3)", "rgba(99, 102, 241, 0.3)"]
+            }
+        }];
+
+        const layout = {
+            title: {
+                text: "MindMate AI System Data Flow",
+                font: { size: 24, color: "#1F2937" }
+            },
+            font: { size: 14, color: "#374151" },
+            paper_bgcolor: 'white',
+            plot_bgcolor: 'white',
+            margin: { l: 0, r: 0, t: 80, b: 0 }
+        };
+
+        Plotly.newPlot('blockDiagram', data, layout, {displayModeBar: false, responsive: true});
+    </script>
+
+    <script src="main.js"></script>
+</body>
+</html>
